@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Modern Portfolio</title>
+
+  <style>
+    /* -- LIGHT THEME -- */
+    :root {
+      --bg-color: #f4f4f4;
+      --text-color: #222;
+      --card-color: #ffffff;
+      --primary-color: #4f46e5;
+      --button-text: #fff;
+    }
+
+    /* -- DARK THEME -- */
+    body.dark-mode {
+      --bg-color: #121212;
+      --text-color: #f5f5f5;
+      --card-color: #1e1e1e;
+      --primary-color: #8b5cf6;
+      --button-text: #fff;
+    }
+
+    /* --GENERAL STYLING-- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg-color);
+      color: var(--text-color);
+      transition: all 0.4s ease;
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--card-color);
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+    }
+
+    header h1 {
+      color: var(--primary-color);
+    }
+
+    /* -- TOGGLE BUTTON -- */
+    .toggle-btn {
+      background: var(--primary-color);
+      color: var(--button-text);
+      border: none;
+      padding: 10px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .toggle-btn:hover {
+      opacity: 0.9;
+      transform: scale(1.05);
+    }
+
+    /* -- SECTIONS -- */
+    section {
+      padding: 50px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .card {
+      background: var(--card-color);
+      padding: 25px;
+      border-radius: 12px;
+      margin-top: 20px;
+      transition: all 0.4s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: var(--primary-color);
+      margin-bottom: 15px;
+    }
+
+    /* -- SKILLS -- */
+    .skills-list {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .skill {
+      background: var(--primary-color);
+      color: white;
+      padding: 10px 15px;
+      border-radius: 20px;
+    }
+
+    /* -- PROJECTS -- */
+    .project {
+      margin-bottom: 15px;
+    }
+
+    /* -- CONTACT -- */
+    .contact p {
+      margin: 8px 0;
+    }
+
+    /* -- RESPONSIVE -- */
+    @media(max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .skills-list {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>My Portfolio</h1>
+
+    <!-- DARK MODE BUTTON -->
+    <button class="toggle-btn" id="themeToggle">
+      🌙 Dark Mode
+    </button>
+  </header>
+
+  <!-- ABOUT SECTION -->
+  <section id="about">
+    <div class="card">
+      <h2>About Me</h2>
+      <p>
+        Hello! I am a web developer passionate about creating
+        beautiful and responsive websites using HTML, CSS, and JavaScript.
+      </p>
+    </div>
+  </section>
+
+  <!-- SKILLS SECTION -->
+  <section id="skills">
+    <div class="card">
+      <h2>Skills</h2>
+
+      <div class="skills-list">
+        <div class="skill">HTML</div>
+        <div class="skill">CSS</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">Responsive Design</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS SECTION -->
+  <section id="projects">
+    <div class="card">
+      <h2>Projects</h2>
+
+      <div class="project">
+        <h3>Portfolio Website</h3>
+        <p>A personal portfolio website with dark mode toggle.</p>
+      </div>
+
+      <div class="project">
+        <h3>Weather App</h3>
+        <p>Simple weather application using JavaScript API.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact">
+    <div class="card contact">
+      <h2>Contact</h2>
+      <p>Email: yourname@gmail.com</p>
+      <p>Phone: +91 9876543210</p>
+    </div>
+  </section>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    const toggleBtn = document.getElementById("themeToggle");
+
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+
+      // Change button text
+      if (document.body.classList.contains("dark-mode")) {
+        toggleBtn.innerHTML = "☀️ Light Mode";
+      } else {
+        toggleBtn.innerHTML = "🌙 Dark Mode";
+      }
+    });
+  </script>
+
+</body>
+</html>
